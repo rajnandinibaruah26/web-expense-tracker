@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p class="subtitle">Track daily spending with automatic local storage</p>
+      </div>
+      <button id="exportBtn" class="btn-secondary">Export CSV</button>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-label">Total Spent</span>
+        <strong id="totalSpent" class="stat-value">₹0.00</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">This Month</span>
+        <strong id="monthSpent" class="stat-value accent-teal">₹0.00</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Transactions</span>
+        <strong id="txCount" class="stat-value accent-purple">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Expense</h2>
+      <form id="expenseForm" class="form-grid">
+        <input type="text" id="title" placeholder="Note (e.g. Lunch, Metro)" required />
+        <input type="number" id="amount" placeholder="Amount (₹)" min="0.01" step="0.01" required />
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Education">Education</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+        <input type="date" id="date" required />
+        <button type="submit" class="btn-primary">Add</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Spending by Category</h2>
+      <div id="categoryBars" class="bars"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Transactions</h2>
+        <select id="filterCategory">
+          <option value="All">All Categories</option>
+          <option value="Food">Food</option>
+          <option value="Travel">Travel</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Education">Education</option>
+          <option value="Bills">Bills</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Note</th>
+              <th>Category</th>
+              <th class="right">Amount</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="expenseList"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
